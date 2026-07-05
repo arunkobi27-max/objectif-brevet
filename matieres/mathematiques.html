@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathématiques 3ème | Programme Complet - Objectif Brevet</title>
+    
+    <style>
+        /* --- DESIGN GÉNÉRAL --- */
+        :root {
+            --primary: #2563eb;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            
+            /* Encadrés PrépaDNB */
+            --color-def: #0ea5e9;     
+            --color-formule: #2563eb; 
+            --color-exemple: #10b981; 
+            --color-error: #ef4444;   
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: var(--bg-card);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+        }
+
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+        nav ul { display: flex; list-style: none; gap: 1.5rem; }
+        nav a { font-weight: 500; color: var(--text-muted); padding: 0.5rem 0.75rem; border-radius: 6px; }
+        nav a.active { color: var(--primary); background-color: #eff6ff; }
+
+        /* --- CONTENEUR & SOMMAIRE --- */
+        .container { max-width: 850px; margin: 2rem auto; padding: 0 1.5rem; }
+        .back-link { display: inline-block; margin-bottom: 1.5rem; color: var(--primary); font-weight: 600; }
+        .subject-tag { color: var(--primary); font-weight: bold; text-transform: uppercase; font-size: 0.9rem; }
+        .page-title { font-size: 2.5rem; margin-bottom: 1.5rem; color: #1e3a8a; }
+
+        .sommaire {
+            background-color: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 3rem;
+        }
+        .sommaire h3 { margin-bottom: 0.7rem; color: #1e3a8a; }
+        .sommaire ul { list-style: none; padding-left: 0.5rem; }
+        .sommaire li { margin-bottom: 0.4rem; }
+        .sommaire a { color: var(--primary); font-weight: 500; }
+        .sommaire a:hover { text-decoration: underline; }
+
+        /* --- SECTIONS ET CHAPITRES --- */
+        .partie-titre {
+            font-size: 1.8rem;
+            color: #1e3a8a;
+            margin: 3.5rem 0 1.5rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #cbd5e1;
+        }
+
+        .chapitre {
+            background-color: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2.5rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .chapitre h2 { font-size: 1.4rem; color: #1e3a8a; margin-bottom: 1rem; }
+        h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem 0; color: #334155; }
+        p { margin-bottom: 1rem; color: #334155; }
+        ul.points { margin-left: 1.5rem; margin-bottom: 1rem; }
+
+        /* --- ENCADRÉS TYPÉS --- */
+        .box { background-color: var(--bg-card); border-radius: 8px; padding: 1.25rem; margin: 1.5rem 0; border: 1px solid #e2e8f0; }
+        .box-badge { display: inline-block; font-size: 0.75rem; font-weight: 800; color: white; padding: 0.2rem 0.6rem; border-radius: 4px; text-transform: uppercase; margin-bottom: 0.75rem; }
+        
+        .box.def { border-left: 4px solid var(--color-def); }
+        .box.def .box-badge { background-color: var(--color-def); }
+        .box.formule-box { border-left: 4px solid var(--color-formule); }
+        .box.formule-box .box-badge { background-color: var(--color-formule); }
+        .box.exemple { border-left: 4px solid var(--color-exemple); }
+        .box.exemple .box-badge { background-color: var(--color-exemple); }
+        .box.error { border-left: 4px solid var(--color-error); background-color: #fef2f2; }
+        .box.error .box-badge { background-color: var(--color-error); }
+
+        /* Fractions HTML */
+        .fraction { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; padding: 0 0.2rem; }
+        .num { border-bottom: 1px solid var(--text-main); padding-bottom: 2px; }
+        .den { padding-top: 2px; }
+
+        /* --- QUIZ --- */
+        .quiz-container { background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.25rem; margin: 1.5rem 0; }
+        .quiz-badge { background-color: #475569; color: white; font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 4px; text-transform: uppercase; }
+        .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 1rem 0; }
+        .quiz-btn { background-color: white; border: 1px solid #cbd5e1; padding: 0.6rem; border-radius: 6px; cursor: pointer; font-weight: 600; text-align: left; }
+        .quiz-btn:hover { border-color: var(--primary); background-color: #eff6ff; }
+        
+        details.quiz-correction { margin-top: 0.5rem; }
+        details.quiz-correction summary { color: var(--primary); font-weight: 600; cursor: pointer; list-style: none; }
+        details.quiz-correction summary::-webkit-details-marker { display: none; }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 1rem; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+            .quiz-options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🎯 Objectif Brevet</div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="mathematiques.html" class="active">Maths</a></li>
+                <li><a href="francais.html">Français</a></li>
+                <li><a href="histoire-geo.html">Histoire-Géo</a></li>
+                <li><a href="sciences.html">Sciences</a></li>
+                <li><a href="../annales/brevet-2025.html">Annales</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">← Retour</a>
+        
+        <div class="subject-tag">Mathématiques 3ème</div>
+        <h1 class="page-title">Le Programme Complet du DNB</h1>
+
+        <div class="sommaire">
+            <h3>📖 Sommaire du cours</h3>
+            <ul>
+                <li><strong>Partie 1 : Calculs & Algèbre</strong>
+                    <ul>
+                        <li><a href="#ch1">Chapitre 1 : Puissances et Racines Carrées</a></li>
+                        <li><a href="#ch2">Chapitre 2 : Calcul littéral et Équations</a></li>
+                        <li><a href="#ch3">Chapitre 3 : Arithmétique (PGCD & Nombres premiers)</a></li>
+                    </ul>
+                </li>
+                <li><strong>Partie 2 : Géométrie</strong>
+                    <ul>
+                        <li><a href="#ch4">Chapitre 4 : Théorème de Thalès</a></li>
+                        <li><a href="#ch5">Chapitre 5 : Trigonométrie</a></li>
+                    </ul>
+                </li>
+                <li><strong>Partie 3 : Fonctions & Statistiques</strong>
+                    <ul>
+                        <li><a href="#ch6">Chapitre 6 : Notion de Fonction (Linéaire & Affine)</a></li>
+                        <li><a href="#ch7">Chapitre 7 : Statistiques et Probabilités</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <h2 class="partie-titre">Partie 1 : Calculs & Algèbre</h2>
+
+        <div id="ch1" class="chapitre">
+            <h2>Chapitre 1 : Puissances et Racines Carrées</h2>
+            <p>Les puissances permettent de compacter les produits répétés, très utiles pour la notation scientifique.</p>
+            <div class="box def">
+                <span class="box-badge">DEF</span> <strong>Puissance</strong>
+                <p>Pour <em>n</em> &ge; 2 : a<sup>n</sup> = a × a × ... × a (n facteurs).</p>
+            </div>
+            <div class="box formule-box">
+                <span class="box-badge">FORMULE</span> <strong>Règles indispensables</strong>
+                <p>• a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></p>
+                <p>• &radic;(a × b) = &radic;a × &radic;b</p>
+            </div>
+            <div class="box error">
+                <span class="box-badge">ATTENTION</span>
+                <p>&radic;(a + b) n'est **PAS** égal à &radic;a + &radic;b !</p>
+            </div>
+        </div>
+
+        <div id="ch2" class="chapitre">
+            <h2>Chapitre 2 : Calcul littéral et Équations</h2>
+            <p>Savoir développer, factoriser et résoudre des équations-produits est capital pour le jour de l'épreuve.</p>
+            <div class="box formule-box">
+                <span class="box-badge">FORMULE</span> <strong>Double Distributivité</strong>
+                <p>(a + b)(c + d) = ac + ad + bc + bd</p>
+            </div>
+            <div class="box def">
+                <span class="box-badge">DEF</span> <strong>Équation-produit nul</strong>
+                <p>Un produit de facteurs est nul si et seulement si au moins l'un des facteurs est nul : <strong>A × B = 0 &rArr; A = 0 ou B = 0</strong>.</p>
+            </div>
+            <div class="box exemple">
+                <span class="box-badge">EXEMPLE</span> <strong>Résoudre (x - 3)(2x + 4) = 0</strong>
+                <p>Soit x - 3 = 0  &rArr;  <strong>x = 3</strong></p>
+                <p>Soit 2x + 4 = 0  &rArr;  2x = -4  &rArr;  <strong>x = -2</strong>. Les solutions sont -2 et 3.</p>
+            </div>
+        </div>
+
+        <div id="ch3" class="chapitre">
+            <h2>Chapitre 3 : Arithmétique</h2>
+            <p>L'arithmétique traite des propriétés des nombres entiers, de la division euclidienne et des fractions irréductibles.</p>
+            <div class="box def">
+                <span class="box-badge">DEF</span> <strong>Nombre premier</strong>
+                <p>Un nombre entier est premier s'il possède exactement deux diviseurs distincts : 1 et lui-même. (Ex : 2, 3, 5, 7, 11, 13, 17...).</p>
+            </div>
+            <div class="box formule-box">
+                <span class="box-badge">MÉTHODE</span> <strong>Rendre une fraction irréductible</strong>
+                <p>On décompose le numérateur et le dénominateur en produits de facteurs premiers, puis on simplifie les facteurs communs.</p>
+            </div>
+        </div>
+
+        <h2 class="partie-titre">Partie 2 : Géométrie</h2>
+
+        <div id="ch4" class="chapitre">
+            <h2>Chapitre 4 : Théorème de Thalès</h2>
+            <p>Ce théorème sert à calculer des longueurs de segments dans des configurations de droites parallèles (en triangle ou en papillon).</p>
+            <div class="box def">
+                <span class="box-badge">THÉORÈME</span> <strong>Théorème de Thalès</strong>
+                <p>Si deux droites (BM) et (CN) coupées par deux droites sécantes en A sont parallèles, alors :</p>
+                <p style="text-align: center; font-weight: bold; margin: 0.5rem 0;">
+                    <span class="fraction"><span class="num">AB</span><span class="den">AM</span></span> = 
+                    <span class="fraction"><span class="num">AC</span><span class="den">AN</span></span> = 
+                    <span class="fraction"><span class="num">BC</span><span class="den">MN</span></span>
+                </p>
+            </div>
+            <div class="box formule-box">
+                <span class="box-badge">MÉTHODE</span> <strong>Réciproque de Thalès</strong>
+                <p>Elle sert à prouver que deux droites **sont parallèles** en comparant l'égalité des rapports de longueurs.</p>
+            </div>
+        </div>
+
+        <div id="ch5" class="chapitre">
+            <h2>Chapitre 5 : Trigonométrie dans le triangle rectangle</h2>
+            <p>La trigonométrie relie les mesures des angles pointus d'un triangle rectangle aux rapports des longueurs de ses côtés.</p>
+            <div class="box formule-box">
+                <span class="box-badge">MOYEN MNÉMOTECHNIQUE</span> <strong>SOH CAH TOA</strong>
+                <p>• <strong>S</strong>inus = Opposé / Hypoténuse (SOH)</p>
+                <p>• <strong>C</strong>osinus = Adjacent / Hypoténuse (CAH)</p>
+                <p>• <strong>T</strong>angente = Opposé / Adjacent (TOA)</p>
+            </div>
+            <div class="quiz-container">
+                <span class="quiz-badge">QUIZ</span>
+                <p style="font-weight: 600; margin-top: 0.5rem;">Dans un triangle rectangle, quel rapport définit le Cosinus ?</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn">A) Côté Opposé / Hypoténuse</button>
+                    <button class="quiz-btn">B) Côté Adjacent / Hypoténuse</button>
+                    <button class="quiz-btn">C) Côté Opposé / Côté Adjacent</button>
+                </div>
+                <details class="quiz-correction">
+                    <summary>👉 Vérifier ma réponse</summary>
+                    <p style="margin-top: 0.5rem; color: var(--color-exemple); font-weight: bold;">Bonne réponse : B</p>
+                    <p>D'après CAH : Cosinus = Adjacent / Hypoténuse.</p>
+                </details>
+            </div>
+        </div>
+
+        <h2 class="partie-titre">Partie 3 : Fonctions & Statistiques</h2>
+
+        <div id="ch6" class="chapitre">
+            <h2>Chapitre 6 : Notion de Fonction (Linéaire et Affine)</h2>
+            <p>Une fonction est une machine mathématique qui transforme un nombre <em>x</em> en un nombre unique appelé image.</p>
+            <div class="box def">
+                <span class="box-badge">DEF</span> <strong>Fonction Affine et Linéaire</strong>
+                <p>• Fonction linéaire : <strong>f(x) = ax</strong> (représentée par une droite passant par l'origine).</p>
+                <p>• Fonction affine : <strong>f(x) = ax + b</strong> (représentée par une droite quelconque).</p>
+            </div>
+            <div class="box exemple">
+                <span class="box-badge">VOCABULAIRE</span>
+                <p>Si f(3) = 12, on dit que <strong>12 est l'image de 3</strong> par la fonction f, et que <strong>3 est un antécédent de 12</strong>.</p>
+            </div>
+        </div>
+
+        <div id="ch7" class="chapitre">
+            <h2>Chapitre 7 : Statistiques et Probabilités</h2>
+            <p>Calculer des moyennes, des médianes, et évaluer les chances qu'un événement aléatoire se réalise.</p>
+            <div class="box def">
+                <span class="box-badge">DEF</span> <strong>Médiane</strong>
+                <p>La médiane est la valeur qui partage une série statistique ordonnée en deux groupes d'effectifs égaux (50% au-dessous, 50% au-dessus).</p>
+            </div>
+            <div class="box formule-box">
+                <span class="box-badge">FORMULE</span> <strong>Probabilité</strong>
+                <p>Probabilité d'un événement = Nombre d'issues favorables / Nombre total d'issues possibles.</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
