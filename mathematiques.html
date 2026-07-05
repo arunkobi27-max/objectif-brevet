@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathématiques 3ème | Puissances et Racines Carrées</title>
+    
+    <style>
+        /* --- DESIGN GÉNÉRAL --- */
+        :root {
+            --primary: #2563eb;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            
+            /* Couleurs des encadrés thématiques */
+            --color-def: #0ea5e9;     /* Cyan pour Définitions */
+            --color-formule: #2563eb; /* Bleu pour Formules */
+            --color-exemple: #10b981; /* Vert pour Exemples */
+            --color-error: #ef4444;   /* Rouge pour Erreurs */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: var(--bg-card);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+        }
+
+        nav a.active {
+            color: var(--primary);
+            background-color: #eff6ff;
+        }
+
+        /* --- CONTENEUR --- */
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .subject-tag {
+            color: var(--primary);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            margin: 0.25rem 0 2rem 0;
+            color: #1e3a8a;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: #1e3a8a;
+            margin: 2.5rem 0 1rem 0;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.5rem 0;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #334155;
+        }
+
+        ul.points {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- ENCADRÉS STYLE PRÉPADNB --- */
+        .box {
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+        }
+
+        .box-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Variantes des encadrés */
+        .box.def { border-left: 4px solid var(--color-def); }
+        .box.def .box-badge { background-color: var(--color-def); }
+
+        .box.formule-box { border-left: 4px solid var(--color-formule); }
+        .box.formule-box .box-badge { background-color: var(--color-formule); }
+
+        .box.exemple { border-left: 4px solid var(--color-exemple); }
+        .box.exemple .box-badge { background-color: var(--color-exemple); }
+
+        .box.error { border-left: 4px solid var(--color-error); background-color: #fef2f2; }
+        .box.error .box-badge { background-color: var(--color-error); }
+
+        /* Style des fractions mathématiques en HTML pur */
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            padding: 0 0.2rem;
+        }
+        .num { border-bottom: 1px solid var(--text-main); padding-bottom: 2px; }
+        .den { padding-top: 2px; }
+
+        /* --- INTERACTIVITÉ DES QUIZ --- */
+        .quiz-container {
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+        }
+        
+        .quiz-badge {
+            background-color: #475569;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .quiz-btn {
+            background-color: white;
+            border: 1px solid #cbd5e1;
+            padding: 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .quiz-btn:hover {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+        }
+
+        details.quiz-correction {
+            background-color: transparent;
+            border: none;
+            margin-top: 0.5rem;
+            padding: 0;
+        }
+
+        details.quiz-correction summary {
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+        }
+        
+        details.quiz-correction summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🎯 Objectif Brevet</div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Accueil</a></li>
+                <li><a href="mathematiques.html" class="active">Maths</a></li>
+                <li><a href="francais.html">Français</a></li>
+                <li><a href="histoire-geo.html">Histoire-Géo</a></li>
+                <li><a href="sciences.html">Sciences</a></li>
+                <li><a href="../annales/brevet-2025.html">Annales</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">← Retour</a>
+        
+        <div class="subject-tag">Mathématiques</div>
+        <h1 class="page-title">Puissances et Racines Carrées</h1>
+
+        <!-- ================= SECTION 1 : LES PUISSANCES ================= -->
+        <h2>I. Les Puissances</h2>
+        <p>Les puissances sont une notation qui permet d'écrire de manière compacte des produits répétés d'un même nombre. Cette écriture est particulièrement utile pour manipuler de très grands ou très petits nombres, notamment en sciences.</p>
+
+        <div class="box def">
+            <span class="box-badge">DEF</span> <strong>Puissance d'un nombre</strong>
+            <p style="margin-top: 0.5rem;">Pour tout nombre <em>a</em> et tout entier naturel <em>n</em> &ge; 2 :</p>
+            <p style="text-align: center; font-size: 1.2rem; font-weight: bold; margin: 0.75rem 0;">
+                a<sup>n</sup> = a × a × ... × a <span style="font-size: 0.9rem; font-weight: normal; color: var(--text-muted); font-style: italic;">(n facteurs)</span>
+            </p>
+            <p>Le nombre <strong>a</strong> est appelé la base et <strong>n</strong> l'exposant.</p>
+        </div>
+
+        <p>Quelques conventions importantes :</p>
+        <ul class="points">
+            <li><strong>a<sup>1</sup> = a</strong> (puissance 1 : le nombre lui-même)</li>
+            <li><strong>a<sup>0</sup> = 1</strong> pour tout <em>a</em> &ne; 0 (puissance 0 : toujours égal à 1)</li>
+            <li><strong>0<sup>0</sup></strong> n'est pas défini</li>
+        </ul>
+
+        <h3>Règles de calcul</h3>
+        <p>Les puissances obéissent à des règles précises qui permettent de simplifier les calculs. Il est essentiel de les connaître parfaitement.</p>
+
+        <div class="box formule-box">
+            <span class="box-badge">FORMULE</span> <strong>Produit de puissances de même base</strong>
+            <p style="margin: 0.5rem 0; font-weight: bold;">a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">On garde la base et on additionne les exposants.</p>
+        </div>
+
+        <div class="box formule-box">
+            <span class="box-badge">FORMULE</span> <strong>Quotient de puissances de même base</strong>
+            <p style="margin: 0.5rem 0; font-weight: bold;">
+                <span class="fraction"><span class="num">a<sup>m</sup></span><span class="den">a<sup>n</sup></span></span> = a<sup>m-n</sup>
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">On garde la base et on soustrait les exposants.</p>
+        </div>
+
+        <div class="box formule-box">
+            <span class="box-badge">FORMULE</span> <strong>Puissance d'une puissance</strong>
+            <p style="margin: 0.5rem 0; font-weight: bold;">(a<sup>m</sup>)<sup>n</sup> = a<sup>m × n</sup></p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">On garde la base et on multiplie les exposants.</p>
+        </div>
+
+        <div class="box formule-box">
+            <span class="box-badge">FORMULE</span> <strong>Puissance d'un produit</strong>
+            <p style="margin: 0.5rem 0; font-weight: bold;">(a × b)<sup>n</sup> = a<sup>n</sup> × b<sup>n</sup></p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">La puissance s'applique à chaque facteur.</p>
+        </div>
+
+        <h3>Exposants négatifs</h3>
+        <p>Un exposant négatif permet d'exprimer l'inverse d'une puissance. Cette notation est très pratique pour écrire des nombres décimaux très petits.</p>
+
+        <div class="box formule-box">
+            <span class="box-badge">FORMULE</span> <strong>Puissance négative</strong>
+            <p style="margin: 0.5rem 0; font-weight: bold;">
+                a<sup>-n</sup> = <span class="fraction"><span class="num">1</span><span class="den">a<sup>n</sup></span></span>
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Un exposant négatif donne l'inverse de la puissance positive correspondante.</p>
+        </div>
+
+        <div class="box exemple">
+            <span class="box-badge">EXEMPLE</span> <strong>Calculs avec puissances</strong>
+            <p>• 2<sup>3</sup> × 2<sup>4</sup> = 2<sup>3+4</sup> = 2<sup>7</sup> = 128</p>
+            <p>• (3<sup>2</sup>)<sup>3</sup> = 3<sup>2×3</sup> = 3<sup>6</sup> = 729</p>
+            <p>• 5<sup>-2</sup> = <span class="fraction"><span class="num">1</span><span class="den">5<sup>2</sup></span></span> = <span class="fraction"><span class="num">1</span><span class="den">25</span></span> = 0,04</p>
+        </div>
+
+
+        <!-- ================= SECTION 2 : LES RACINES CARRÉES ================= -->
+        <h2>II. Les Racines Carrées</h2>
+        <p>La racine carrée est l'opération inverse de l'élévation au carré. Elle permet de trouver le nombre positif qui, multiplié par lui-même, donne le nombre sous la racine.</p>
+
+        <div class="box def">
+            <span class="box-badge">DEF</span> <strong>Racine carrée</strong>
+            <p style="margin-top: 0.5rem;">Pour tout nombre <em>a</em> &ge; 0, la racine carrée de <em>a</em>, notée &radic;a, est l'unique nombre positif dont le carré vaut <em>a</em> :</p>
+            <p style="font-weight: bold; text-align: center; margin: 0.5rem 0;">(&radic;a)<sup>2</sup> = a &nbsp;et&nbsp; &radic;a &ge; 0</p>
+        </div>
+
+        <p><strong>Exemples de carrés parfaits à connaître :</strong> &radic;4 = 2, &radic;9 = 3, &radic;16 = 4, &radic;25 = 5, &radic;36 = 6, &radic;49 = 7, &radic;64 = 8, &radic;81 = 9, &radic;100 = 10.</p>
+
+        <h3>Propriétés</h3>
+        <div class="box formule-box">
+            <span class="box-badge">FORMULE</span> <strong>Produit de racines</strong>
+            <p style="margin: 0.5rem 0; font-weight: bold;">&radic;(a × b) = &radic;a × &radic;b</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Pour a &ge; 0 et b &ge; 0.</p>
+        </div>
+
+        <div class="box formule-box">
+            <span class="box-badge">FORMULE</span> <strong>Quotient de racines</strong>
+            <p style="margin: 0.5rem 0; font-weight: bold;">
+                &radic;<span class="fraction"><span class="num">a</span><span class="den">b</span></span> = <span class="fraction"><span class="num">&radic;a</span><span class="den">&radic;b</span></span>
+            </p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Pour a &ge; 0 et b > 0.</p>
+        </div>
+
+        <div class="box error">
+            <span class="box-badge">ERREUR FRÉQUENTE À ÉVITER</span>
+            <p style="font-weight: bold; color: var(--color-error);">On n'a PAS : &radic;(a + b) = &radic;a + &radic;b</p>
+            <p style="font-size: 0.95rem; margin-top: 0.5rem;"><strong>Contre-exemple :</strong> &radic;(9 + 16) = &radic;25 = 5 mais &radic;9 + &radic;16 = 3 + 4 = 7. La racine d'une somme n'est pas la somme des racines !</p>
+        </div>
+
+        <h3>Simplification</h3>
+        <p>Pour simplifier une racine carrée, on cherche le plus grand carré parfait qui divise le nombre sous la racine.</p>
+
+        <div class="box exemple">
+            <span class="box-badge">EXEMPLE</span> <strong>Simplifier &radic;72</strong>
+            <p>On décompose 72 = 36 × 2 (36 est le plus grand carré parfait divisant 72)</p>
+            <p>&radic;72 = &radic;(36 × 2) = &radic;36 × &radic;2 = <strong>6&radic;2</strong></p>
+        </div>
+
+        <div class="box exemple">
+            <span class="box-badge">EXEMPLE</span> <strong>Simplifier &radic;50 + &radic;18</strong>
+            <p>&radic;50 = &radic;(25 × 2) = 5&radic;2</p>
+            <p>&radic;18 = &radic;(9 × 2) = 3&radic;2</p>
+            <p>Donc &radic;50 + &radic;18 = 5&radic;2 + 3&radic;2 = <strong>8&radic;2</strong></p>
+        </div>
+
+
+        <!-- ================= SECTION 3 : EXERCICES D'APPLICATION ================= -->
+        <h2>III. Exercices d'Application</h2>
+        
+        <!-- QUIZ 1 -->
+        <div class="quiz-container">
+            <span class="quiz-badge">QUIZ</span>
+            <p style="font-weight: 600; margin-top: 0.5rem;">Simplifier 2<sup>5</sup> × 2<sup>-2</sup></p>
+            <div class="quiz-options">
+                <button class="quiz-btn">A) 2<sup>7</sup></button>
+                <button class="quiz-btn">B) 2<sup>3</sup> = 8</button>
+                <button class="quiz-btn">C) 2<sup>10</sup></button>
+                <button class="quiz-btn">D) 4<sup>3</sup></button>
+            </div>
+            <details class="quiz-correction">
+                <summary>👉 Vérifier ma réponse</summary>
+                <p style="margin-top: 0.5rem; color: var(--color-exemple); font-weight: bold;">Bonne réponse : B</p>
+                <p>En appliquant la règle du produit (on additionne les exposants) : 2<sup>5 + (-2)</sup> = 2<sup>3</sup> = 2 × 2 × 2 = 8.</p>
+            </details>
+        </div>
+
+        <!-- QUIZ 2 -->
+        <div class="quiz-container">
+            <span class="quiz-badge">QUIZ</span>
+            <p style="font-weight: 600; margin-top: 0.5rem;">Simplifier &radic;48</p>
+            <div class="quiz-options">
+                <button class="quiz-btn">A) 4&radic;3</button>
+                <button class="quiz-btn">B) 6&radic;2</button>
+                <button class="quiz-btn">C) 2&radic;12</button>
+                <button class="quiz-btn">D) 8&radic;3</button>
+            </div>
+            <details class="quiz-correction">
+                <summary>👉 Vérifier ma réponse</summary>
+                <p style="margin-top: 0.5rem; color: var(--color-exemple); font-weight: bold;">Bonne réponse : A</p>
+                <p>On cherche le plus grand carré parfait : 48 = 16 × 3. Donc &radic;48 = &radic;16 × &radic;3 = 4&radic;3. (Note : la C est mathématiquement égale mais elle n'est pas simplifiée au maximum !)</p>
+            </details>
+        </div>
+
+    </div>
+
+</body>
+</html>
